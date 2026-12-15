@@ -1,0 +1,38 @@
+# Build output is generated (GitHub Actions builds it); remove this line to commit dist/ instead
+dist/
+
+# Secrets and environment
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+secrets.*
+credentials*.json
+*.secret
+.npmrc
+.pypirc
+
+# Private working data (public placeholder content lives only in data/sample.json)
+data/private/
+data/*.private.json
+*.private.*
+.vitrine/
+
+# YOUR personal content and settings: never committed to the tool repository
+my-data/
+
+# Python / tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

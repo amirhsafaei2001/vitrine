@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="vitrine-token" content="__TOKEN__">
+<title>کارگاه ویترین</title>
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/panel.css">
+</head>
+<body>
+
+<section id="welcome" class="welcome" hidden>
+  <div class="welcome-card">
+    <svg class="seal" viewBox="0 0 96 96" width="72" height="72" aria-hidden="true"><rect x="2" y="2" width="92" height="92" rx="24" fill="currentColor"/><circle cx="72" cy="24" r="6" fill="#f0b73a"/><path d="M30 34l18 34 18-34" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1>ویترین خودتان را بسازید</h1>
+    <p>دستاوردهایتان را اینجا بنویسید، پیش‌نمایش را ببینید و با یک دکمه روی GitHub خودتان منتشر کنید. اطلاعات تا وقتی منتشر نکنید فقط روی همین کامپیوتر می‌ماند.</p>
+    <form id="welcomeForm" class="form" autocomplete="off">
+      <label>نام شما<input name="name" required maxlength="80" autofocus></label>
+      <label>عنوان شغلی<input name="title" maxlength="80" placeholder="مثلاً طراح رابط کاربری"></label>
+      <label>زبان سایت
+        <select name="lang"><option value="fa">فارسی</option><option value="en">English</option></select>
+      </label>
+      <p id="welcomeErr" class="err" role="alert"></p>
+      <button class="primary big" type="submit">شروع</button>
+    </form>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <header class="top">
+    <div class="brand"><svg viewBox="0 0 96 96" width="28" height="28" aria-hidden="true"><rect x="2" y="2" width="92" height="92" rx="24" fill="currentColor"/><circle cx="72" cy="24" r="7" fill="#f0b73a"/></svg><b>کارگاه ویترین</b></div>
+    <span id="saved" class="status" role="status" aria-live="polite"></span>
+    <button id="theme" class="theme" type="button" aria-pressed="false" title="حالت تاریک"><span class="visually-hidden">حالت تاریک</span><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg></button>
+    <button id="publish" class="pin" type="button">انتشار روی GitHub</button>
+  </header>
+
+  <div class="bench">
+    <section class="work" aria-label="ویرایش">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tabAch" aria-selected="true" aria-controls="paneAch" type="button">دستاوردها</button>
+        <button role="tab" id="tabProf" aria-selected="false" aria-controls="paneProf" type="button">پروفایل</button>
+      </div>
+
+      <div id="paneAch" role="tabpanel" aria-labelledby="tabAch">
+        <button id="add" class="primary" type="button">افزودن دستاورد</button>
+        <ul id="list" class="list"></ul>
+      </div>
+
+      <div id="paneProf" role="tabpanel" aria-labelledby="tabProf" hidden>
+        <div class="photo-box">
+          <img id="photoImg" alt="" width="88" height="88" hidden>
+          <div id="photoNone" class="photo-none" aria-hidden="true">عکس</div>
+          <div>
+            <b>عکس پروفایل</b>
+            <p class="hint">اختیاری. به‌صورت مربعی برش داده و کوچک می‌شود.</p>
+            <label class="file-btn">انتخاب عکس<input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp"></label>
+            <button id="photoRemove" type="button" class="danger" hidden>حذف عکس</button>
+            <p id="photoErr" class="err" role="alert"></p>
+          </div>
+        </div>
+        <form id="profileForm" class="form" autocomplete="off">
+          <label>نام<input name="name" required maxlength="80"></label>
+          <label>عنوان شغلی<input name="title" maxlength="80"></label>
+          <label>جملهٔ کوتاه زیر عنوان<input name="tagline" maxlength="160"></label>
+          <label>دربارهٔ من<textarea name="about" rows="4" maxlength="800"></textarea></label>
+          <label>محل<input name="location" maxlength="80"></label>
+          <label>زبان سایت
+            <select name="lang"><option value="fa">فارسی (راست‌به‌چپ)</option><option value="en">English</option></select>
+          </label>
+          <fieldset><legend>لینک‌های پروفایل</legend><div id="profileLinks"></div></fieldset>
+          <p id="profileErr" class="err" role="alert"></p>
+          <button class="primary" type="submit">ذخیره پروفایل</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="case" aria-label="پیش‌نمایش">
+      <div class="case-bar">
+        <span>پیش‌نمایش زنده</span>
+        <div class="devices" role="group" aria-label="اندازهٔ صفحه">
+          <button type="button" data-dev="m" aria-pressed="false">موبایل</button>
+          <button type="button" data-dev="t" aria-pressed="false">تبلت</button>
+          <button type="button" data-dev="d" aria-pressed="true">دسکتاپ</button>
+        </div>
+        <a href="/site/" target="_blank" rel="noopener">تب جدید</a>
+      </div>
+      <div class="stage"><iframe id="frame" src="/site/" title="پیش‌نمایش سایت"></iframe></div>
+    </section>
+  </div>
+</div>
+
+<dialog id="editDlg">
+  <form id="achForm" class="form" autocomplete="off">
+    <h2 id="editTitle">دستاورد</h2>
+    <label>عنوان<input name="title" required maxlength="120"></label>
+    <div class="two">
+      <label>تاریخ<input name="date" placeholder="2025 یا 2025-06" dir="ltr"></label>
+      <label>دسته‌بندی<input name="category" list="cats" maxlength="40" placeholder="پروژه، تجربه، مهارت…"></label>
+    </div>
+    <datalist id="cats"></datalist>
+    <label>توضیحات<textarea name="description" rows="3" maxlength="600"></textarea></label>
+    <label>تگ‌ها <small>(با ویرگول جدا کنید)</small><input name="tags" placeholder="Python, Figma" dir="ltr"></label>
+    <div class="two">
+      <label>سطح
+        <select name="level"><option value="">بدون سطح</option><option value="Intern">کارآموز (Intern)</option><option value="Junior">جونیور (Junior)</option><option value="Mid-level">میدلول (Mid-level)</option><option value="Senior">سنیور (Senior)</option></select>
+      </label>
+      <label class="check"><input type="checkbox" name="featured"> دستاورد ویژه (بالای صفحه)</label>
+    </div>
+    <fieldset><legend>لینک‌ها</legend><div id="achLinks"></div></fieldset>
+    <p id="editErr" class="err" role="alert"></p>
+    <div class="row">
+      <button class="primary" type="submit">ذخیره</button>
+      <button type="button" id="editCancel">انصراف</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="pubDlg" aria-labelledby="pubTitle">
+  <div class="form">
+    <h2 id="pubTitle">انتشار روی GitHub</h2>
+    <ol id="steps" class="steps" aria-label="مراحل"></ol>
+    <div id="pubBody"></div>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/panel.js"></script>
+</body>
+</html>
