@@ -2,6 +2,8 @@
 
 **ویترین یک رزومه‌ساز رایگان و متن‌باز است.** دستاوردها، مهارت‌ها و سوابق حرفه‌ای‌تان را در یک پنل ساده روی کامپیوتر خودتان وارد می‌کنید و پیش‌نمایش را می‌بینید. بعد از تأیید شما، رزومه آنلاین‌تان روی GitHub Pages حساب خودتان منتشر می‌شود. کدنویسی، سرور و هزینه لازم نیست.
 
+**نسخهٔ آنلاین:** https://amirhsafaei2001.github.io/vitrine/
+
 ![صفحهٔ نمونهٔ ویترین در حالت روشن](docs/screenshots/site-light.png)
 
 *Vitrine is a free, open-source online resume and portfolio builder: write your achievements in a local panel, preview them, and publish a fast personal portfolio website to your own GitHub Pages. [English summary ↓](#english)*
@@ -205,7 +207,7 @@ python manage.py add                        افزودن دستاورد از ت�
 
 - **تکنولوژی:** Python 3 (کتابخانهٔ استاندارد)، HTML معنایی، CSS (متغیرها و `light-dark()`)، JavaScript ساده بدون فریم‌ورک، GitHub REST API و GitHub Actions.
 - **ساخت:** `build.py` داده را اعتبارسنجی می‌کند و `dist/` را می‌سازد. متغیر محیطی `VITRINE_SITE_URL` آدرس نهایی را برای canonical، Open Graph و sitemap تعیین می‌کند.
-- **نسخهٔ نمایشی (اختیاری):** workflow موجود در `.github/workflows/pages.yml` می‌تواند صفحهٔ نمونه (`data/sample.json`) را روی Pages همین مخزن منتشر کند. برای استفاده، در تنظیمات مخزن `Settings ← Pages ← Source: GitHub Actions` را انتخاب و workflow را در تب Actions فعال کنید.
+- **نسخهٔ آنلاین همین مخزن:** با هر push روی `main`، workflow موجود در `.github/workflows/pages.yml` صفحهٔ نمونه (`data/sample.json`) را می‌سازد و منتشر می‌کند. اگر fork کرده‌اید، در تنظیمات مخزن `Settings ← Pages ← Source: GitHub Actions` را انتخاب کنید.
 - **انتشار سایت کاربر:** `panel/ghpublish.py` مخزن را می‌سازد، فایل‌ها را در یک commit می‌فرستد و Pages را فعال می‌کند.
 
 ## مجوز
