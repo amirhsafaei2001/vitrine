@@ -17,6 +17,7 @@
 - [شروع سریع (برای همه)](#شروع-سریع-برای-همه)
 - [افزودن، ویرایش و حذف دستاوردها](#افزودن-ویرایش-و-حذف-دستاوردها)
 - [انتشار روی GitHub Pages](#انتشار-روی-github-pages)
+- [استفاده با ایجنت‌های هوش مصنوعی (MCP و Skill)](#استفاده-با-ایجنتهای-هوش-مصنوعی-mcp-و-skill)
 - [ساختار داده](#ساختار-داده)
 - [ساختار فایل‌ها](#ساختار-فایلها)
 - [حریم خصوصی و امنیت](#حریم-خصوصی-و-امنیت)
@@ -39,6 +40,11 @@
 - تاریخ‌ها با رقم و نام ماه فارسی نمایش داده می‌شوند و فونت Vazirmatn همراه سایت است.
 - سایت روی موبایل خوب نمایش داده می‌شود، با کیبورد کار می‌کند و برای چاپ هم مناسب است. بدون JavaScript هم همهٔ محتوا دیده می‌شود.
 - حجم کل سایت حدود ۱۵۰ کیلوبایت است و هیچ اسکریپت، فونت یا سرویس خارجی ندارد.
+
+**کار با ایجنت‌های هوش مصنوعی**
+- سرور **MCP** بدون وابستگی: Claude، Cursor، VS Code و هر ایجنت سازگار با MCP می‌توانند پروفایل و دستاوردها را بخوانند، اضافه و ویرایش کنند و سایت را بسازند.
+- **Skill** آماده (`skills/vitrine/SKILL.md`) که به ایجنت یاد می‌دهد داده را درست و بدون اطلاعات حساس بنویسد.
+- انتشار عمداً در اختیار ایجنت نیست؛ همیشه خودتان در پنل پیش‌نمایش را می‌بینید و تأیید می‌کنید.
 
 **دیده‌شدن در گوگل (SEO)**
 - عنوان و توضیحات متا، آدرس canonical و تگ‌های Open Graph برای اشتراک در شبکه‌های اجتماعی.
@@ -109,6 +115,50 @@ GitHub بین چند ثانیه تا دو دقیقه طول می‌کشد تا �
 
 > پنل اگر ببیند مخزن مقصد سایت دیگری دارد که با ویترین ساخته نشده، تا تأیید صریح شما چیزی را جایگزین نمی‌کند.
 
+## استفاده با ایجنت‌های هوش مصنوعی (MCP و Skill)
+
+می‌توانید به دستیار هوش مصنوعی‌تان بگویید: «پروژهٔ فروشگاه آنلاینی که پارسال ساختم را با سطح سنیور به رزومه‌ام اضافه کن» یا «این CV را به ویترین تبدیل کن». ایجنت تغییرات را در `my-data/achievements.json` ذخیره می‌کند و همان اعتبارسنجی پنل روی آن انجام می‌شود.
+
+### سرور MCP
+
+فایل `mcp/server.py` یک سرور MCP روی stdio است و فقط به Python نیاز دارد. آن را با **مسیر کامل** پوشهٔ پروژه به ایجنت معرفی کنید.
+
+**Claude Code:**
+
+```
+claude mcp add vitrine -- python C:/path/to/vitrine/mcp/server.py
+```
+
+**Claude Desktop، Cursor، VS Code و دیگر ابزارها** (در فایل تنظیمات MCP همان ابزار):
+
+```json
+{
+  "mcpServers": {
+    "vitrine": {
+      "command": "python",
+      "args": ["C:/path/to/vitrine/mcp/server.py"]
+    }
+  }
+}
+```
+
+در macOS و Linux به‌جای `python` معمولاً `python3` بنویسید.
+
+| ابزار | کار |
+|---|---|
+| `get_portfolio` | خواندن پروفایل و همهٔ دستاوردها (با شمارهٔ هر کدام) |
+| `set_profile` | ساخت یا ویرایش پروفایل؛ فقط فیلدهای داده‌شده تغییر می‌کنند |
+| `add_achievement` | افزودن دستاورد (فقط عنوان الزامی است) |
+| `update_achievement` | ویرایش یک دستاورد با شماره‌اش |
+| `remove_achievement` | حذف یک دستاورد |
+| `build_site` | اعتبارسنجی و ساخت سایت در `dist/` |
+
+ابزاری برای انتشار یا push وجود ندارد. برای انتشار، پنل را باز کنید و بعد از دیدن پیش‌نمایش خودتان تأیید کنید.
+
+### Skill
+
+پوشهٔ `skills/vitrine/` یک [Agent Skill](https://agentskills.io) است: دستورالعمل کوتاهی که به ایجنت می‌گوید داده را چطور بنویسد، چه چیزی را نپرسیده اضافه نکند و چه اطلاعاتی را هرگز وارد نکند. برای Claude Code آن را در `.claude/skills/` پروژه یا `~/.claude/skills/` کپی کنید. ایجنت‌های دیگر هم می‌توانند فایل `SKILL.md` را مستقیم بخوانند. اگر MCP در دسترس نباشد، Skill به ایجنت یاد می‌دهد فایل JSON را مستقیم ویرایش کند و `python make.py` را اجرا کند.
+
 ## ساختار داده
 
 اطلاعات شما در یک فایل JSON ساده نگه‌داری می‌شود: `my-data/achievements.json`. پنل این فایل را برایتان می‌نویسد، اما می‌توانید آن را با هر ویرایشگر متنی هم تغییر دهید.
@@ -161,11 +211,13 @@ panel/                      پنل محلی: server.py، ghpublish.py (انتش�
 build.py                    اعتبارسنجی داده و ساخت HTML در dist/
 make.py                     یک دستور برای اعتبارسنجی، تست و ساخت
 manage.py                   ویرایش داده از ترمینال (جایگزین پنل)
+mcp/server.py               سرور MCP برای ایجنت‌های هوش مصنوعی
+skills/vitrine/SKILL.md     Skill برای ایجنت‌ها
 static/                     style.css، app.js، theme.js و fonts/ سایت
 data/sample.json            محتوای همین صفحهٔ نمونه
 my-data/                    اطلاعات و عکس شما (بیرون از Git، ساخته‌شده توسط پنل)
 dist/                       خروجی ساخته‌شده و قابل انتشار
-tests/ و panel/test_panel.py  تست‌ها
+tests/ و panel/test_panel.py  تست‌ها (شامل تست پروتکل MCP)
 docs/screenshots/           تصاویر همین راهنما
 ```
 
@@ -223,8 +275,10 @@ python manage.py add                        افزودن دستاورد از ت�
 
 **Vitrine** is a free, open-source **online resume builder** and **personal portfolio website** generator. Fill in your profile and achievements in a local panel, check the live preview, and publish a fast, accessible **resume website** to **GitHub Pages** in your own account. No coding, no server, no Git installation needed.
 
-**Features:** local editing panel with live mobile/tablet/desktop preview · profile photo · Persian (RTL) or English site · featured achievements and a year-by-year timeline · professional levels (Intern, Junior, Mid-level, Senior) · category filter and search · light/dark mode · SEO (meta tags, Open Graph, Schema.org `ProfilePage`, sitemap.xml, robots.txt) · ~150 KB, no external requests · one-click publishing with a preview and explicit confirmation every time · your personal data never enters this repository.
+**Features:** local editing panel with live mobile/tablet/desktop preview · profile photo · Persian (RTL) or English site · featured achievements and a year-by-year timeline · professional levels (Intern, Junior, Mid-level, Senior) · category filter and search · light/dark mode · MCP server and Agent Skill so any AI agent (Claude, Cursor, VS Code…) can add and edit achievements and build the site, while publishing stays with you · SEO (meta tags, Open Graph, Schema.org `ProfilePage`, sitemap.xml, robots.txt) · ~150 KB, no external requests · one-click publishing with a preview and explicit confirmation every time · your personal data never enters this repository.
 
 **Quick start:** install Python 3.10+, download this repository, run `start.bat` (Windows) or `./start.sh` (macOS/Linux), and follow the panel. To publish, click **انتشار روی GitHub** (Publish to GitHub). The panel walks you through creating a GitHub token, picking an address such as `username.github.io`, and confirming.
+
+**AI agents:** run `python mcp/server.py` as a stdio MCP server (tools: `get_portfolio`, `set_profile`, `add_achievement`, `update_achievement`, `remove_achievement`, `build_site`) or give your agent `skills/vitrine/SKILL.md`.
 
 **License:** MIT. The bundled Vazirmatn font is under the SIL Open Font License 1.1.
